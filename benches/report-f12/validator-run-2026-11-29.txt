@@ -1,0 +1,7 @@
+chart: 60 cases
+layout: 60 cases
+method: 60 cases
+ocr-hard: 40 cases
+rules: 60 cases
+scenes: 60 cases
+OK

@@ -1,0 +1,578 @@
+{
+ "overall": [
+  {
+   "rank": 1,
+   "model": "neon",
+   "overall": 81.5,
+   "gates": 6,
+   "auto_mean": 95.2,
+   "blind_mean": 67.7,
+   "runner_minutes": null,
+   "self_minutes": 33.8
+  },
+  {
+   "rank": 2,
+   "model": "carbon",
+   "overall": 76.9,
+   "gates": 6,
+   "auto_mean": 95.4,
+   "blind_mean": 58.4,
+   "runner_minutes": null,
+   "self_minutes": 91.8
+  },
+  {
+   "rank": 3,
+   "model": "sol-super",
+   "overall": 73.9,
+   "gates": 6,
+   "auto_mean": 94.7,
+   "blind_mean": 53.1,
+   "runner_minutes": 22.7,
+   "self_minutes": 21.1
+  },
+  {
+   "rank": 4,
+   "model": "sol",
+   "overall": 73.0,
+   "gates": 6,
+   "auto_mean": 94.0,
+   "blind_mean": 52.1,
+   "runner_minutes": 10.0,
+   "self_minutes": 9.0
+  },
+  {
+   "rank": 5,
+   "model": "hydrogen",
+   "overall": 56.9,
+   "gates": 6,
+   "auto_mean": 95.0,
+   "blind_mean": 18.8,
+   "runner_minutes": null,
+   "self_minutes": 16.1
+  }
+ ],
+ "per_case": {
+  "q1-harbor-128": [
+   {
+    "rank": 1,
+    "model": "sol",
+    "score": 92.4,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 91.1,
+    "blind": 93.8,
+    "blind_by_judge": {
+     "opus": 100.0,
+     "astra": 87.5
+    },
+    "self_minutes": 1.13
+   },
+   {
+    "rank": 2,
+    "model": "sol-super",
+    "score": 80.3,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 91.8,
+    "blind": 68.8,
+    "blind_by_judge": {
+     "opus": 50.0,
+     "astra": 87.5
+    },
+    "self_minutes": 1.98
+   },
+   {
+    "rank": 3,
+    "model": "neon",
+    "score": 76.3,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 90.1,
+    "blind": 62.5,
+    "blind_by_judge": {
+     "opus": 75.0,
+     "astra": 50.0
+    },
+    "self_minutes": 3.88
+   },
+   {
+    "rank": 4,
+    "model": "carbon",
+    "score": 56.0,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 87.1,
+    "blind": 25.0,
+    "blind_by_judge": {
+     "opus": 25.0,
+     "astra": 25.0
+    },
+    "self_minutes": 10.98
+   },
+   {
+    "rank": 5,
+    "model": "hydrogen",
+    "score": 48.0,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 96.0,
+    "blind": 0.0,
+    "blind_by_judge": {
+     "opus": 0.0,
+     "astra": 0.0
+    },
+    "self_minutes": 1.57
+   }
+  ],
+  "q2-forest-bg-256x144": [
+   {
+    "rank": 1,
+    "model": "carbon",
+    "score": 84.4,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 100.0,
+    "blind": 68.8,
+    "blind_by_judge": {
+     "opus": 87.5,
+     "astra": 50.0
+    },
+    "self_minutes": 9.93
+   },
+   {
+    "rank": 2,
+    "model": "sol-super",
+    "score": 84.4,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 100.0,
+    "blind": 68.8,
+    "blind_by_judge": {
+     "opus": 37.5,
+     "astra": 100.0
+    },
+    "self_minutes": 3.22
+   },
+   {
+    "rank": 3,
+    "model": "neon",
+    "score": 78.1,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 100.0,
+    "blind": 56.2,
+    "blind_by_judge": {
+     "opus": 87.5,
+     "astra": 25.0
+    },
+    "self_minutes": 3.83
+   },
+   {
+    "rank": 4,
+    "model": "sol",
+    "score": 78.1,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 100.0,
+    "blind": 56.2,
+    "blind_by_judge": {
+     "opus": 37.5,
+     "astra": 75.0
+    },
+    "self_minutes": 1.63
+   },
+   {
+    "rank": 5,
+    "model": "hydrogen",
+    "score": 50.0,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 100.0,
+    "blind": 0.0,
+    "blind_by_judge": {
+     "opus": 0.0,
+     "astra": 0.0
+    },
+    "self_minutes": 1.6
+   }
+  ],
+  "q3-items-96": [
+   {
+    "rank": 1,
+    "model": "neon",
+    "score": 90.8,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 87.9,
+    "blind": 93.8,
+    "blind_by_judge": {
+     "opus": 87.5,
+     "astra": 100.0
+    },
+    "self_minutes": 6.47
+   },
+   {
+    "rank": 2,
+    "model": "carbon",
+    "score": 79.8,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 90.9,
+    "blind": 68.8,
+    "blind_by_judge": {
+     "opus": 87.5,
+     "astra": 50.0
+    },
+    "self_minutes": 16.93
+   },
+   {
+    "rank": 3,
+    "model": "sol-super",
+    "score": 74.8,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 87.1,
+    "blind": 62.5,
+    "blind_by_judge": {
+     "opus": 50.0,
+     "astra": 75.0
+    },
+    "self_minutes": 3.08
+   },
+   {
+    "rank": 4,
+    "model": "sol",
+    "score": 49.1,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 85.8,
+    "blind": 12.5,
+    "blind_by_judge": {
+     "opus": 0.0,
+     "astra": 25.0
+    },
+    "self_minutes": 1.93
+   },
+   {
+    "rank": 5,
+    "model": "hydrogen",
+    "score": 48.5,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 84.5,
+    "blind": 12.5,
+    "blind_by_judge": {
+     "opus": 25.0,
+     "astra": 0.0
+    },
+    "self_minutes": 3.25
+   }
+  ],
+  "q4-portrait-96": [
+   {
+    "rank": 1,
+    "model": "sol",
+    "score": 88.9,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 96.6,
+    "blind": 81.2,
+    "blind_by_judge": {
+     "opus": 100.0,
+     "astra": 62.5
+    },
+    "self_minutes": 1.05
+   },
+   {
+    "rank": 2,
+    "model": "carbon",
+    "score": 83.2,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 97.6,
+    "blind": 68.8,
+    "blind_by_judge": {
+     "opus": 75.0,
+     "astra": 62.5
+    },
+    "self_minutes": 12.38
+   },
+   {
+    "rank": 3,
+    "model": "neon",
+    "score": 83.1,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 97.5,
+    "blind": 68.8,
+    "blind_by_judge": {
+     "opus": 37.5,
+     "astra": 100.0
+    },
+    "self_minutes": 5.85
+   },
+   {
+    "rank": 4,
+    "model": "hydrogen",
+    "score": 58.3,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 97.9,
+    "blind": 18.8,
+    "blind_by_judge": {
+     "opus": 37.5,
+     "astra": 0.0
+    },
+    "self_minutes": 1.85
+   },
+   {
+    "rank": 5,
+    "model": "sol-super",
+    "score": 53.9,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 95.3,
+    "blind": 12.5,
+    "blind_by_judge": {
+     "opus": 0.0,
+     "astra": 25.0
+    },
+    "self_minutes": 5.47
+   }
+  ],
+  "q5-knight-walk-64": [
+   {
+    "rank": 1,
+    "model": "sol-super",
+    "score": 81.8,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 94.8,
+    "blind": 68.8,
+    "blind_by_judge": {
+     "opus": 37.5,
+     "astra": 100.0
+    },
+    "self_minutes": 3.32
+   },
+   {
+    "rank": 2,
+    "model": "sol",
+    "score": 76.0,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 95.8,
+    "blind": 56.2,
+    "blind_by_judge": {
+     "opus": 62.5,
+     "astra": 50.0
+    },
+    "self_minutes": 1.43
+   },
+   {
+    "rank": 3,
+    "model": "hydrogen",
+    "score": 75.1,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 93.9,
+    "blind": 56.2,
+    "blind_by_judge": {
+     "opus": 100.0,
+     "astra": 12.5
+    },
+    "self_minutes": 4.02
+   },
+   {
+    "rank": 4,
+    "model": "neon",
+    "score": 73.2,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 96.5,
+    "blind": 50.0,
+    "blind_by_judge": {
+     "opus": 37.5,
+     "astra": 62.5
+    },
+    "self_minutes": 6.33
+   },
+   {
+    "rank": 5,
+    "model": "carbon",
+    "score": 58.2,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 97.7,
+    "blind": 18.8,
+    "blind_by_judge": {
+     "opus": 12.5,
+     "astra": 25.0
+    },
+    "self_minutes": 16.95
+   }
+  ],
+  "q6-gamekit-long": [
+   {
+    "rank": 1,
+    "model": "carbon",
+    "score": 99.5,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 99.1,
+    "blind": 100.0,
+    "blind_by_judge": {
+     "opus": 100.0,
+     "astra": 100.0
+    },
+    "self_minutes": 24.68
+   },
+   {
+    "rank": 2,
+    "model": "neon",
+    "score": 87.2,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 99.3,
+    "blind": 75.0,
+    "blind_by_judge": {
+     "opus": 75.0,
+     "astra": 75.0
+    },
+    "self_minutes": 7.45
+   },
+   {
+    "rank": 3,
+    "model": "sol-super",
+    "score": 68.3,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 99.1,
+    "blind": 37.5,
+    "blind_by_judge": {
+     "opus": 25.0,
+     "astra": 50.0
+    },
+    "self_minutes": 4.07
+   },
+   {
+    "rank": 4,
+    "model": "hydrogen",
+    "score": 61.3,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 97.6,
+    "blind": 25.0,
+    "blind_by_judge": {
+     "opus": 50.0,
+     "astra": 0.0
+    },
+    "self_minutes": 3.77
+   },
+   {
+    "rank": 5,
+    "model": "sol",
+    "score": 53.5,
+    "gate_pass": true,
+    "failed": [],
+    "auto_quality": 94.6,
+    "blind": 12.5,
+    "blind_by_judge": {
+     "opus": 0.0,
+     "astra": 25.0
+    },
+    "self_minutes": 1.85
+   }
+  ]
+ },
+ "head_to_head": {
+  "hydrogen vs neon": {
+   "n": 24,
+   "hydrogen": 3.0,
+   "neon": 21.0
+  },
+  "hydrogen vs carbon": {
+   "n": 24,
+   "hydrogen": 2.0,
+   "carbon": 22.0
+  },
+  "hydrogen vs sol": {
+   "n": 24,
+   "hydrogen": 7.0,
+   "sol": 17.0
+  },
+  "hydrogen vs sol-super": {
+   "n": 24,
+   "hydrogen": 6.0,
+   "sol-super": 18.0
+  },
+  "neon vs carbon": {
+   "n": 24,
+   "neon": 13.0,
+   "carbon": 11.0
+  },
+  "neon vs sol": {
+   "n": 24,
+   "neon": 14.0,
+   "sol": 10.0
+  },
+  "neon vs sol-super": {
+   "n": 24,
+   "neon": 17.0,
+   "sol-super": 7.0
+  },
+  "carbon vs sol": {
+   "n": 24,
+   "carbon": 11.0,
+   "sol": 13.0
+  },
+  "carbon vs sol-super": {
+   "n": 24,
+   "carbon": 12.0,
+   "sol-super": 12.0
+  },
+  "sol vs sol-super": {
+   "n": 24,
+   "sol": 10.0,
+   "sol-super": 14.0
+  }
+ },
+ "agreement": [
+  [
+   "q1-harbor-128",
+   0.85,
+   0.5833333333333333,
+   20
+  ],
+  [
+   "q2-forest-bg-256x144",
+   0.5,
+   0.10714285714285705,
+   20
+  ],
+  [
+   "q3-items-96",
+   0.75,
+   0.5283018867924528,
+   20
+  ],
+  [
+   "q4-portrait-96",
+   0.6,
+   0.17525773195876282,
+   20
+  ],
+  [
+   "q5-knight-walk-64",
+   0.45,
+   -0.03773584905660392,
+   20
+  ],
+  [
+   "q6-gamekit-long",
+   0.8,
+   0.5454545454545455,
+   20
+  ]
+ ]
+}

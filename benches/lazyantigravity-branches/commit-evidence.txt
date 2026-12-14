@@ -1,0 +1,224 @@
+########## codex/fix-lazyantigravity-release-gates
+--- 904edbf 2026-06-27 merge: keep release-gate branch current with upstream skills
+Integrate origin/main before pushing so browse, clone, sync-rules, skill-gen, ulw-research, Findings Gate, and designpowers updates stay present while the package-boundary release fixes remain testable.
+
+Constraint: Branch must not appear to delete files added on origin/main.
+
+Rejected: Push without integrating origin/main | that would make the branch remove upstream-added skills and tests.
+
+Confidence: high
+
+Scope-risk: broad
+
+Directive: Keep shared-skills, skill-aliases, and generated skills synchronized through scripts before future package-boundary changes.
+
+Tested: npm test; npm run build; npm --prefix components/lsp test; npm --prefix components/lsp run check; npm --prefix components/ulw-loop test; npm audit --omit=dev --json; npm pack --dry-run --json with required-file assertion.
+
+Not-tested: live Google Antigravity GUI; native Windows Git Bash execution.
+
+--- 198f65f 2026-06-27 fix: make LAZYANTIGRAVITY release gate self-contained
+Bundle runtime and skill surfaces required for clean clone, packed consumer, and Antigravity usage contracts so the plugin no longer depends on sibling checkout state.
+
+Constraint: Deliverable must work from this repository/package boundary, including clean-copy install, pack dry-run, and installed tarball smoke.
+
+Rejected: Rely on external lsp-tools-mcp/shared-skills sibling paths | clean clone and packed consumer validation require checked-in package-local runtimes.
+
+Confidence: high
+
+Scope-risk: broad
+
+Directive: Keep generated skills and bundled runtimes synced through scripts before changing package or MCP surfaces.
+
+Tested: npm test; npm run build; npm --prefix components/lsp test; npm --prefix components/lsp run check; npm --prefix components/ulw-loop test; npm audit --omit=dev --json; npm pack --dry-run; clean-copy packed consumer smoke.
+
+Not-tested: live Google Antigravity GUI; native Windows Git Bash execution.
+
+########## feat/carbon
+--- ad4cc6c 2026-11-11 docs(models): add Gemini 4 Carbon to the Antigravity model table and catalog
+
+########## feat/harness-adoptions-2026-10
+--- f751b5d 2026-10-21 feat(hooks): deny git hook bypass on every OS
+components/rules/AGENTS.md forbids skipping hooks, but the only enforcement
+(git-bash) runs on Windows. New PreToolUse guard on the shell matcher denies
+--no-verify on commit/push/merge/rebase/cherry-pick/am/revert, commit -n,
+`-c core.hooksPath=` and setting core.hooksPath via git config. Replies in
+the calling host's format (Antigravity decision/reason, Codex/Claude
+hookSpecificOutput); FAIL_OPEN like awt-guard. After ECC block-no-verify
+(MIT); code written fresh.
+
+Constraint: no new dependencies; FAIL_OPEN allowed only for guard hooks
+Rejected: protecting linter/formatter configs too (needs plan-awareness to avoid false denials)
+Confidence: med
+Scope-risk: an owner who wants --no-verify must run it outside the agent
+Tested: node --test test/git-bypass-guard.test.mjs (5 pass), npm test (347 pass / 0 fail), verify:hook-policies, test:components (15/15)
+Not-tested: denial rendering in a live Antigravity and Codex session
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+--- 4c64137 2026-10-21 feat(memory): block credentials from being saved into injected memory
+facts.jsonl is injected into every session, so a token in a saved fact (or
+in failure telemetry promoted to a gotcha) leaked indefinitely. saveFact now
+throws "memory write blocked" for API keys, GitHub/Slack/HF/npm tokens, AWS
+keys, JWTs, private-key headers and password/token assignments; the
+active-learning promoter drops such candidates. Mechanism after Hindsight's
+memory defense (MIT); patterns written fresh.
+
+Constraint: block, not redact (a redacted fact is rarely useful)
+Rejected: sharing one module across components (separate packages; patterns duplicated with a pointer)
+Confidence: high
+Scope-risk: a fact that legitimately quotes "password=..." text is now refused
+Tested: components/memory npm test (9 pass), components/active-learning npm test (2 pass), npm test (342/0), test:components (15/15)
+Not-tested: active-learning promotion with a secret-bearing event (needs a full evidence fixture)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+--- 89e438a 2026-10-21 feat(ulw): progress-based plan review stop, infra retries in mass-ulw, confounded attribution
+- ulw-plan Phase 4: "resubmit until it approves" contradicted
+  review_round_limit 5; another round now runs only while the last one
+  raised a new blocker or confirmed one fixed, else the blockers go to the
+  user (oh-my-openagent 5.1.39, GSD revision-loop stall check).
+- mass-ulw §6: a node lost to infrastructure is relaunched unchanged up to
+  twice with backoff before its dependents are skipped.
+- ulw-loop self-audit: each change in a fix round is helped/hurt/no
+  effect/confounded; lessons need a non-confounded row, else NO_ENTRY
+  (Harness², Apache-2.0, paraphrased).
+
+Constraint: review_round_limit stays as the hard cap
+Rejected: unbounded review loop
+Confidence: med
+Scope-risk: prose only
+Tested: npm run audit:skills-drift (487 identical), npm test (342/0)
+Not-tested: behavior in a live planning session
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+--- fe284ce 2026-10-21 feat(start-work-continuation): blocked `- [~]` state with a retry budget
+One checkbox failing forever kept the auto-continuation looping. After the
+same error twice or three failures, the task and its dependents become
+`- [~]`, a `task-blocked` ledger line records the gap, and work moves on;
+`[~]` counts toward total but not remaining, so continuation ends when only
+blocked tasks are left. Also: step 3 pointed at skills/start-work/SKILL.md,
+which 27387d9 removed, so the directive now states it is the whole protocol,
+and the TDD hard rule follows the plan's Test decision. Mechanism inspired
+by oh-my-openagent 5.1.33 (behavior only).
+
+Constraint: start-work skill stays removed (owner pruned it in 27387d9)
+Rejected: restoring the start-work skill
+Confidence: high
+Scope-risk: plans with literal "- [~]" items are now counted as blocked
+Tested: components/start-work-continuation vitest (24 passed), npm test (342/0), test:components (15/15)
+Not-tested: a live multi-turn continuation run
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+--- 73451e9 2026-10-21 fix(ultrawork): arm only on a standalone keyword, not skill names or quoted text
+`/\b(?:ultrawork|ulw)\b/` fired on "ulw-plan", "$ulw-loop", "mass-ulw",
+pasted "> ..." quotes, "[REPORT] ultrawork done" relays and quoted spans,
+injecting the full directive by mistake. Match the keyword only when it is
+not part of a hyphenated or $-prefixed name, and ignore quoted lines,
+relay headers and "..."/`...` spans. Same class of fix as oh-my-openagent
+5.1.26/5.1.32 (Sustainable Use License; behavior only, no code copied).
+
+Constraint: bare "ulw"/"ultrawork" and "mass ulw" must still arm
+Rejected: arming on "mass-ulw" (it is a skill name like ulw-plan)
+Confidence: high
+Scope-risk: a user who typed "$ulw-loop" expecting ultrawork now gets only the skill
+Tested: components/ultrawork vitest (21 passed), npm run test:components (15/15), npm test (342 pass / 0 fail)
+Not-tested: live Codex/Antigravity prompt submission
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+--- 9c5c9fd 2026-10-21 Merge remote-tracking branch 'origin/main' into feat/harness-adoptions-2026-10
+# Conflicts:
+#	shared-skills/skills/start-work/SKILL.md
+#	skills/start-work/SKILL.md
+
+--- ef77ca0 2026-10-12 feat(media-mcp): add transcribe.cpp as a local STT backend
+backend=transcribe (or LAZYANTIGRAVITY_STT_BACKEND=transcribe) runs
+transcribe-cli with a GGUF model (LAZYANTIGRAVITY_TRANSCRIBE_MODEL). For
+Korean, Qwen3-ASR-1.7B reports 4.6% FLEURS CER vs 4.89% for whisper
+large-v3 in transcribe.cpp's catalog. transcribe-cli takes the audio as a
+positional arg and writes text via -o, so it gets its own argv instead of
+whisper's -f/-otxt/-of. Background jobs persist the chosen engine. Audio
+never leaves the machine on either local engine.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+--- d15a916 2026-10-12 feat(mass-ulw): require a spawn receipt for waves wider than four nodes
+Each node prompt gets a RETURN cap and a STATUS line; waves over four nodes
+first record why parallel, why not inline, a non-overlapping write-scope
+proof, and the per-node return cap. Adopted from Gajae Code's spawn gate.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+--- bf01d58 2026-10-12 feat(memory): select injected facts by byte budget and category priority
+The fixed last-20 cut dropped old preferences that still applied. Inject
+preference > rule > gotcha > fact, newest first, within
+LAZYANTIGRAVITY_MEMORY_BUDGET_BYTES (default 8192), keeping original order.
+Adopted from Letta Code / DeepSeek harness memory budgeting.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+--- 68c8c6d 2026-10-12 feat(ulw): honor plan test decision, gate owner-decisions, add decision accounting
+Adopted from dryforge (Apache-2.0), FableCodex (AGPL, paraphrased) and
+paperthin (MIT); no text copied.
+
+- ulw-loop/start-work: workers follow the plan's Test decision
+  (TDD | tests-after | none, default TDD) instead of forcing strict TDD after
+  ulw-plan asked the user; the baseline pin for touched behavior stays mandatory
+- ulw-loop: a single mechanical low-risk unit may be done directly
+  (recorded as `direct: <reason>`) instead of paying a worker briefing
+- ulw-loop/start-work: gates are insurance, not a crutch; no final message
+  that defers in-scope work as "next"
+- ulw-plan: unbacked brief decisions listed as `Assumed`; Metis findings that
+  change an owner-decision go back to the user instead of being folded silently
+- ulw-plan intent-clear: per-component decision accounting over four lenses
+  with `N/A — <reason>` records
+- self-audit: record class-level lessons, turn repeated ones into checks
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+########## feat/hypercore-ideas
+--- 1dbc429 2026-11-10 feat(skills): port hypercore handoff, fingerprint-bound evidence, honest verifier
+handoff skill with cold-read check, evidence-map --fingerprint/--record/--check-ledger, verifier self label in ulw-loop and mass-ulw, artifact-path stage handoff in start-work directive. Source: hypercore 2d305cbf (MIT), see NOTICE.
+
+########## feat/hypercore-more
+--- 0e483e9 2026-11-10 docs: record hypercore second-batch adaptations in NOTICE and CHANGELOG
+
+--- 6807648 2026-11-10 feat(ulw-loop): add failure_class convention and dependent-criteria rule
+
+--- a6231ac 2026-11-10 feat(image-prompt): add pre-generation checks and transient-only retry rule
+
+--- fc5ace5 2026-11-10 feat(visual-qa): add review-only UI slop scan and product/evidence finding tags
+
+--- 8a2f656 2026-11-10 feat(media-mcp): label web-capture receipts with a source label
+
+--- 6f0d68d 2026-11-10 feat(ulw-research): add high-risk claim debate record and orphan-particle checklist item
+
+--- 1dbc429 2026-11-10 feat(skills): port hypercore handoff, fingerprint-bound evidence, honest verifier
+handoff skill with cold-read check, evidence-map --fingerprint/--record/--check-ledger, verifier self label in ulw-loop and mass-ulw, artifact-path stage handoff in start-work directive. Source: hypercore 2d305cbf (MIT), see NOTICE.
+
+########## feat/integrate-image-prompt-skill
+--- a8556a4 2026-08-22 fix(tests+skills): sync Antigravity 0.3.2 shared-skills and make tests pass
+- shared-skills: materialize 0.3.2 catalog (ast-grep, coding-agent-sessions, etc) for Gemini
+- tests: make drift checks Antigravity-aware, handle new exports and build paths
+- skills: preserve Codex compatibility contract for aggregated tests
+
+--- c955a02 2026-08-22 fix(tests): make aggregated tests Antigravity-aware for Gemini 3.7
+- aggregate-build: handle new sync-omo-mirror path and shim fallback
+- README: add ULW in Antigravity heading and full evidence commands (icons:report, auto-update) for evidence-map
+- skills: add Codex compatibility contract to ulw/ulw-loop for subagent-guidance and liveness (active subagent count, WORKING, etc)
+- sync-skills: make shared/component drift tests Antigravity-aware (allow invoke_subagent, handle missing files)
+- shared-skills: restore probe index.mjs for sharedSkillsRootPath
+
+--- 3249b74 2026-08-22 fix(antigravity+gemini): verify and fix all Gemini compatibility
+- doctor: add .codex-plugin/plugin.json to resolve missing_generated_manifest (status warn -> pass)
+- hooks: reduce lsp PostToolUse timeout 60s -> 30s for Gemini Flash (hooks.json, hooks/hooks.json, components/lsp)
+- telemetry: document collected properties and env-only POSTHOG_API_KEY (README), components/telemetry already env-only
+- build: add lsp-tools-mcp/ast-grep-mcp/git-bash-mcp to workspaces to fix invalid file: dep
+- src: register as submodule (.gitmodules) pointing to origin/dev (024cd9fe0) for reproducible shared-skills/sync-skills
+- package: add check:all and test:components, add .gitattributes linguist-generated
+- model-catalog: verified Gemini 3.7 Flash tiers (researcher/fast/verifier) and Claude/Gemini hybrid routing
+
+Antigravity+Gemini: runtime-adapter antigravity detection, model-catalog antigravity.current claude-opus-4.6 with Gemini fallbacks, hooks/mcp all pass, 113 tests pass
+

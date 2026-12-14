@@ -1,0 +1,13 @@
+test/claims_gate.test.mjs
+test/classify-task.test.mjs
+test/codegraph.test.mjs
+test/diagram_templates.test.mjs
+test/doctor.test.mjs
+test/gates_and_stats.test.mjs
+test/hooks-guards.test.mjs
+test/hooks.test.mjs
+test/lsp_calibrate.test.mjs
+test/markdown_guard_suite.test.mjs
+test/radar_tui.test.mjs
+test/session_start.test.mjs
+test/session_start_selfupdate.test.mjs

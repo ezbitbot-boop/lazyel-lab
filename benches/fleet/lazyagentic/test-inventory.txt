@@ -1,0 +1,4 @@
+enforced/mcp/lint-rules/test/e2e.test.mjs
+enforced/mcp/lint-rules/test/guard.test.mjs
+enforced/mcp/lint-rules/test/protocol.test.mjs
+enforced/mcp/lint-rules/test/scan.test.mjs

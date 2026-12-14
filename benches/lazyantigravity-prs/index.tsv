@@ -1,0 +1,8 @@
+11	docs(models): add Gemini 4 Carbon to the Antigravity model table and catalog	OPEN	feat/carbon	-	https://github.com/owner-org/LAZYANTIGRAVITY/pull/11
+10	hypercore 2차: 반박 기록·UI 슬롭 검토기·실패 분류 등 7건 (8,12,17,18,19,22,24)	OPEN	feat/hypercore-more	-	https://github.com/owner-org/LAZYANTIGRAVITY/pull/10
+9	feat: hypercore 아이디어 이식 (handoff, 지문 기반 증거, 검증자 표기, 단계 전달)	OPEN	feat/hypercore-ideas	-	https://github.com/owner-org/LAZYANTIGRAVITY/pull/9
+8	CI 수정: Windows 잡 테스트 실패 4건 (줄바꿈 LF 고정, .cmd probe)	MERGED	fix/windows-ci-20261108	2026-11-08T05:27:55Z	https://github.com/owner-org/LAZYANTIGRAVITY/pull/8
+7	CI 수정: Node 20 잡의 --experimental-strip-types 실패	MERGED	fix/ci-20261108	2026-11-08T05:27:51Z	https://github.com/owner-org/LAZYANTIGRAVITY/pull/7
+6	fix(model-catalog): drop gpt-oss-120b before Antigravity removes it on 2026-11-02	MERGED	fix/drop-gpt-oss-120b	2026-11-08T05:32:10Z	https://github.com/owner-org/LAZYANTIGRAVITY/pull/6
+5	feat(ulw): harness adoptions from external harness review + transcribe.cpp STT	OPEN	feat/harness-adoptions-2026-10	-	https://github.com/owner-org/LAZYANTIGRAVITY/pull/5
+1	feat: Antigravity-first ULW + Gemini 3.7 Flash defaults (v0.3.2)	MERGED	feat/integrate-image-prompt-skill	2026-08-14T03:01:12Z	https://github.com/owner-org/LAZYANTIGRAVITY/pull/1

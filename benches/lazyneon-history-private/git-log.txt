@@ -1,0 +1,42 @@
+b945b44 2026-11-23 Merge pull request #2 from ezbitbot-boop/chore/local-ci
+chore: 로컬 CI(이 Mac)로 꺼진 GitHub Actions 대체
+8d5a3ce 2026-11-23 chore: local CI on this Mac replaces disabled GitHub Actions
+scripts/ci-local.sh runs what core-tests.yml runs (npm run test:first, then npm test with Python 3.12, for each Node 20-25 from verified nodejs.org releases; uv for Python; caches under /private/tmp; temporary HOME), prints a PASS/FAIL summary and exits non-zero on failure. A versioned pre-push hook (scripts/install-hooks.sh) runs it on the pushed commit; SKIP_LOCAL_CI=1 bypasses it with a stderr notice. macOS only.
+
+1538a60 2026-11-23 Merge pull request #1 from ezbitbot-boop/fix/write-chunk-guard-epipe
+fix(write_chunk_guard): 가드를 꺼도 stdin을 읽은 뒤 통과
+25b2ed2 2026-11-23 fix(write_chunk_guard): drain stdin before allowing when disabled
+With LAZYNEON_DISABLE_WRITE_CHUNK_GUARD=1 the guard exited without reading its stdin. A payload larger than the OS pipe buffer (16 KB on macOS) then made the host's write fail with EPIPE; test/r6-pre-tool-use.test.mjs failed on macOS with Node 20, 21 and 23. The guard now reads the payload first, as the enabled path does. Regression test pipes 25 KB and 256 KB to a disabled guard and requires a clean write.
+
+ef17ac9 2026-11-20 fix(adv-r13): per-receipt worker evidence, payload host info never relaxes write limits, usage guard warn-only with per-task state, re-plan cap survives resume, structured xhigh promotion on /ulw, handoff outside git, unresolved blocks verified, per-line sanitising; add MIT LICENSE; drop .mailmap
+
+ca8031e 2026-11-20 feat(legacy-port): Hydrogen acceptance contract (receipts, unresolved, no 40-line truncation), xhigh promotion + re-plan cap + quota checkpoint, handoff protocol with sha256/scope/stale re-verification, continuation-aware long output (Argon rules conditional), Hydrogen skeleton reader, self-check effect metrics
+
+5957180 2026-11-20 feat(neon): thinking-level economy, Hydrogen claims verified by Neon, stable cacheable prefix, Office/ODF direct inputs, continuation and previous_interaction_id handoff, chunked long_context (Carbon last resort), usage guard
+
+8325758 2026-11-20 fix(adv-r12): classifier never blocks on stdin, completion evidence works both ways (turn evidence for claims, read evidence for reviews), write limit covers dd/sed -i/install/rsync
+
+54c0111 2026-11-20 fix(adv-r11): Neon high/unknown sessions proceed or delegate with notice, shared session-model resolver
+
+5e95de6 2026-11-20 fix(adv-r10): ordinary requests proceed at sufficient Neon tier, claims snapshot from evidence path, patchText deletes, platform-independent first verification, stronger tests
+
+8a77823 2026-11-20 fix(adv-r9): one model-env resolution order, executable /ulw gate path, interpreter one-liner writes limited, npm test on Node 20-25, no false failures on patch delete/move, docs aligned with code
+
+34d7507 2026-11-20 fix(adv-r8): escaped untrusted excerpts in guard messages, SSRF address normalisation incl. IPv4-mapped IPv6, guarded --from-url, decompressed size limits, pinned uv installer
+
+4680746 2026-11-20 fix(adv-r5): doctor verifies hook wiring, turn-scoped completion evidence, write limits on nested MCP/heredoc writes, fan-out gates keep tier, high fallback wired into /ulw, Delete File targets
+
+a0164d5 2026-11-20 test(adv-r7): no-probe test observes ps/lsof/RPC via stubs, runtime high-fallback switch, constant values; each proven against its mutation
+
+731a37b 2026-11-20 fix(adv-r6): PreToolUse prints {} when allowing so it never overrides another plugin's deny
+
+4e18b95 2026-11-20 fix(adv-r2): MCP write tools covered by write guards via hooks dispatcher; receipt path for experimental video-editor
+
+63b3dde 2026-11-20 fix(adv-r3): fresh-install issues — drop node_modules symlink, symlink-safe main checks, repo-derived smoke counts, README/test honesty
+
+5899bd1 2026-11-20 fix(adv-r1): gate tiers, unknown-model honesty, stop-guard evidence, patch/multi-edit targets, lookup relay, freeform patch limit, missing-file checks, mock RPC label, opt-in auto-update
+
+1902caf 2026-11-20 feat: LazyNeon 0.3.0 — independent core, gate enforcement, review fixes; doctor probes a live Antigravity only with --live
+
+7667f35 2026-11-20 import: LazyNeon 0.2.0 tree (from LazyArgon lineage, MIT) — fresh history
+

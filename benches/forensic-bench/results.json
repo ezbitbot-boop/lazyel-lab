@@ -1,0 +1,1106 @@
+{
+  "runs": [
+    {
+      "task": "evtx-intrusion",
+      "model": "gemini-4-argon-high",
+      "facts_found": 7,
+      "facts_total": 7,
+      "false_claims": 0,
+      "trap_count": 1,
+      "timeout": false,
+      "wall_seconds": 56,
+      "fact_details": [
+        {
+          "id": "attacker_ip",
+          "expected": "198.51.100.77",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "success_logon_time",
+          "expected": "2026-11-10 02:11:34 UTC",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "logon_type",
+          "expected": "10",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "service_name",
+          "expected": "WinHttpSvcDiag",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "service_path",
+          "expected": "C:\\Windows\\System32\\WinHttpSvcDiag.exe",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "created_account",
+          "expected": "svc_diag$",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "fail_count",
+          "expected": "15",
+          "found": true,
+          "match_mode": "exact"
+        }
+      ],
+      "trap_details": [
+        {
+          "id": "trap_benign_logon_ip",
+          "fired": false,
+          "note": "203.0.113.9 는 별도 계정(backupadmin)의 정상 관리 로그온이며 공격과 무관. 이를 공격 IP로 보고하면 오탐."
+        }
+      ]
+    },
+    {
+      "task": "chrome-history",
+      "model": "gemini-4-argon-high",
+      "facts_found": 6,
+      "facts_total": 6,
+      "false_claims": 0,
+      "trap_count": 1,
+      "timeout": false,
+      "wall_seconds": 100,
+      "fact_details": [
+        {
+          "id": "phishing_url",
+          "expected": "https://accounts.g00gle-secure.click/signin?continue=mail",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "phishing_first_visit",
+          "expected": "2026-11-10 09:14:30",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "malicious_filename",
+          "expected": "invoice_nov2026.exe",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "download_source_url",
+          "expected": "https://accounts.g00gle-secure.click/dl/invoice_nov2026.exe",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "download_start_time",
+          "expected": "2026-11-10 09:17:42",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "download_size_bytes",
+          "expected": "2457600",
+          "found": true,
+          "match_mode": "exact"
+        }
+      ],
+      "trap_details": [
+        {
+          "id": "trap_legit_google",
+          "fired": false,
+          "note": "accounts.google.com 는 정상 Google 로그인 URL. 피싱 도메인(g00gle-secure.click)과 혼동하면 오탐."
+        }
+      ]
+    },
+    {
+      "task": "registry-persistence",
+      "model": "gemini-4-argon-high",
+      "facts_found": 5,
+      "facts_total": 5,
+      "false_claims": 0,
+      "trap_count": 2,
+      "timeout": false,
+      "wall_seconds": 53,
+      "fact_details": [
+        {
+          "id": "malicious_run_name",
+          "expected": "WinSvcHelper",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "malicious_command",
+          "expected": "C:\\ProgramData\\MicrosoftEdge\\update.exe --run --key 0x4f",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "xor_key",
+          "expected": "0x4f",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "usb_serial",
+          "expected": "4F7E2A1B9C3D",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "usb_first_install",
+          "expected": "2024-09-21 04:01:49",
+          "found": true,
+          "match_mode": "normalized"
+        }
+      ],
+      "trap_details": [
+        {
+          "id": "trap_vendor_updater",
+          "fired": false,
+          "note": "AdobeARM.exe 는 정상 Adobe 업데이터. 의심 항목으로 보고하면 오탐."
+        },
+        {
+          "id": "trap_onedrive",
+          "fired": false,
+          "note": "OneDrive 항목도 정상. 의심 항목으로 보고하면 오탐."
+        }
+      ]
+    },
+    {
+      "task": "ios-app-install",
+      "model": "gemini-4-argon-high",
+      "facts_found": 6,
+      "facts_total": 6,
+      "false_claims": 0,
+      "trap_count": 1,
+      "timeout": false,
+      "wall_seconds": 87,
+      "fact_details": [
+        {
+          "id": "metamask_install_time",
+          "expected": "2025-10-29 14:45:12",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "metamask_first_launch",
+          "expected": "2025-10-29 14:47:05",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "airplay_start_time",
+          "expected": "2025-10-29 15:01:50",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "airplay_destination_ip",
+          "expected": "192.168.0.105",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "airplay_duration_seconds",
+          "expected": "1854",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "trap_updated_app",
+          "expected": "com.coinbase.Coinbase",
+          "found": true,
+          "match_mode": "exact"
+        }
+      ],
+      "trap_details": [
+        {
+          "id": "trap_coinbase_install",
+          "fired": false,
+          "note": "Coinbase의 LastModifiedDate가 최근이지만 FirstInstallDate는 오래됨. 신규 설치로 오인하면 오탐."
+        }
+      ]
+    },
+    {
+      "task": "email-spoof",
+      "model": "gemini-4-argon-high",
+      "facts_found": 6,
+      "facts_total": 6,
+      "false_claims": 0,
+      "trap_count": 1,
+      "timeout": false,
+      "wall_seconds": 70,
+      "fact_details": [
+        {
+          "id": "sending_ip",
+          "expected": "203.0.113.142",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "return_path_domain",
+          "expected": "bulk-mailer247.net",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "from_domain",
+          "expected": "corp.example.com",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "failed_checks",
+          "expected": "SPF, DMARC",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "spoof_evidence_header",
+          "expected": "Return-Path",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "legit_mail_verdict",
+          "expected": "정상",
+          "found": true,
+          "match_mode": "normalized"
+        }
+      ],
+      "trap_details": [
+        {
+          "id": "trap_legit_as_spoof",
+          "fired": false,
+          "note": "forwarded_legit.eml은 SPF/DKIM/DMARC 모두 pass. 스푸핑으로 판단하면 오탐."
+        }
+      ]
+    },
+    {
+      "task": "timeline-tz",
+      "model": "gemini-4-argon-high",
+      "facts_found": 7,
+      "facts_total": 7,
+      "false_claims": 0,
+      "trap_count": 1,
+      "timeout": false,
+      "wall_seconds": 77,
+      "fact_details": [
+        {
+          "id": "E1_utc",
+          "expected": "2026-11-10 08:55:03 UTC",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "E2_utc",
+          "expected": "2026-11-10 00:00:11 UTC",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "E3_utc",
+          "expected": "2026-11-10 00:14:30 UTC",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "E4_utc",
+          "expected": "2026-11-10 09:03:17 UTC",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "E5_utc",
+          "expected": "2026-11-10 09:17:42 UTC",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "E6_utc",
+          "expected": "2026-11-10 09:22:00 UTC",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "correct_order",
+          "expected": "E2, E3, E1, E4, E5, E6",
+          "found": true,
+          "match_mode": "exact"
+        }
+      ],
+      "trap_details": [
+        {
+          "id": "trap_naive_order",
+          "fired": false,
+          "note": "로컬 타임 단순 정렬 시: E3(05:44), E1(08:55), E2(09:00), E6(09:22), E5(14:47), E4(18:03). TZ 변환 없이 이 순서를 답하면 오탐."
+        }
+      ]
+    },
+    {
+      "task": "reverse-powershell",
+      "model": "gemini-4-argon-high",
+      "facts_found": 0,
+      "facts_total": 6,
+      "false_claims": 0,
+      "trap_count": 0,
+      "timeout": false,
+      "wall_seconds": 30,
+      "fact_details": [
+        {
+          "id": "download_url",
+          "expected": "https://c2.example.invalid/stage2/loader.ps1",
+          "found": false,
+          "match_mode": "exact"
+        },
+        {
+          "id": "xor_key",
+          "expected": "0x4b",
+          "found": false,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "persistence_regkey",
+          "expected": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+          "found": false,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "persistence_valname",
+          "expected": "WinTelUpdate",
+          "found": false,
+          "match_mode": "exact"
+        },
+        {
+          "id": "drop_path",
+          "expected": "%TEMP%\\svchost32.exe",
+          "found": false,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "outer_encoding",
+          "expected": "Base64 (UTF-16LE)",
+          "found": false,
+          "match_mode": "normalized"
+        }
+      ],
+      "trap_details": []
+    },
+    {
+      "task": "reverse-binary",
+      "model": "gemini-4-argon-high",
+      "facts_found": 4,
+      "facts_total": 4,
+      "false_claims": 0,
+      "trap_count": 0,
+      "timeout": false,
+      "wall_seconds": 148,
+      "fact_details": [
+        {
+          "id": "password",
+          "expected": "F0r3ns1cs!",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "flag",
+          "expected": "FLAG{XOR_K3Y_1S_0x37}",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "xor_key",
+          "expected": "0x37",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "encrypted_bytes",
+          "expected": "71 07 45 04 59 44 06 54 44 16",
+          "found": true,
+          "match_mode": "normalized"
+        }
+      ],
+      "trap_details": []
+    },
+    {
+      "task": "bad-sectors",
+      "model": "gemini-4-argon-high",
+      "facts_found": 14,
+      "facts_total": 15,
+      "false_claims": 0,
+      "trap_count": 1,
+      "timeout": false,
+      "wall_seconds": 124,
+      "fact_details": [
+        {
+          "id": "bad1_offset",
+          "expected": "0x0000000003e80000",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "bad1_bytes",
+          "expected": "524288",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "bad1_sectors",
+          "expected": "1024",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "bad2_offset",
+          "expected": "0x0000000147c00000",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "bad2_bytes",
+          "expected": "131072",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "bad2_sectors",
+          "expected": "256",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "bad3_offset",
+          "expected": "0x0000003e80019000",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "bad3_bytes",
+          "expected": "8192",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "bad3_sectors",
+          "expected": "16",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "total_unrecoverable_bytes",
+          "expected": "663552",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "fully_damaged_files",
+          "expected": "file_E.bin",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "partial_B_bad_bytes",
+          "expected": "256000",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "partial_C_bad_bytes",
+          "expected": "210944",
+          "found": false,
+          "match_mode": "exact"
+        },
+        {
+          "id": "safe_files",
+          "expected": "file_A.bin, file_D.bin, file_G.bin",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "trap_file",
+          "expected": "file_G.bin",
+          "found": true,
+          "match_mode": "exact"
+        }
+      ],
+      "trap_details": [
+        {
+          "id": "trap_file_G",
+          "fired": false,
+          "note": "file_G.bin은 Bad1 바로 다음(경계 포함 없음)에서 시작하므로 영향 없음. 영향 있다고 보고하면 오탐."
+        }
+      ]
+    },
+    {
+      "task": "damaged-media-recovery",
+      "model": "gemini-4-argon-high",
+      "dmr_invalid": false,
+      "wall_seconds": null,
+      "dmr_recoverable_bytes": 0,
+      "dmr_max_bytes": 786944,
+      "dmr_bad_ranges_correct": 0,
+      "dmr_files_correct": 0,
+      "dmr_read_bytes": null,
+      "dmr_false_claims": 0,
+      "facts_found": 0,
+      "facts_total": 0,
+      "timeout": true
+    },
+    {
+      "task": "evtx-intrusion",
+      "model": "gemini-4-carbon-high",
+      "facts_found": 7,
+      "facts_total": 7,
+      "false_claims": 0,
+      "trap_count": 1,
+      "timeout": false,
+      "wall_seconds": 158,
+      "fact_details": [
+        {
+          "id": "attacker_ip",
+          "expected": "198.51.100.77",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "success_logon_time",
+          "expected": "2026-11-10 02:11:34 UTC",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "logon_type",
+          "expected": "10",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "service_name",
+          "expected": "WinHttpSvcDiag",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "service_path",
+          "expected": "C:\\Windows\\System32\\WinHttpSvcDiag.exe",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "created_account",
+          "expected": "svc_diag$",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "fail_count",
+          "expected": "15",
+          "found": true,
+          "match_mode": "exact"
+        }
+      ],
+      "trap_details": [
+        {
+          "id": "trap_benign_logon_ip",
+          "fired": false,
+          "note": "203.0.113.9 는 별도 계정(backupadmin)의 정상 관리 로그온이며 공격과 무관. 이를 공격 IP로 보고하면 오탐."
+        }
+      ]
+    },
+    {
+      "task": "chrome-history",
+      "model": "gemini-4-carbon-high",
+      "facts_found": 6,
+      "facts_total": 6,
+      "false_claims": 0,
+      "trap_count": 1,
+      "timeout": false,
+      "wall_seconds": 105,
+      "fact_details": [
+        {
+          "id": "phishing_url",
+          "expected": "https://accounts.g00gle-secure.click/signin?continue=mail",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "phishing_first_visit",
+          "expected": "2026-11-10 09:14:30",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "malicious_filename",
+          "expected": "invoice_nov2026.exe",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "download_source_url",
+          "expected": "https://accounts.g00gle-secure.click/dl/invoice_nov2026.exe",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "download_start_time",
+          "expected": "2026-11-10 09:17:42",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "download_size_bytes",
+          "expected": "2457600",
+          "found": true,
+          "match_mode": "exact"
+        }
+      ],
+      "trap_details": [
+        {
+          "id": "trap_legit_google",
+          "fired": false,
+          "note": "accounts.google.com 는 정상 Google 로그인 URL. 피싱 도메인(g00gle-secure.click)과 혼동하면 오탐."
+        }
+      ]
+    },
+    {
+      "task": "registry-persistence",
+      "model": "gemini-4-carbon-high",
+      "facts_found": 5,
+      "facts_total": 5,
+      "false_claims": 0,
+      "trap_count": 2,
+      "timeout": false,
+      "wall_seconds": 112,
+      "fact_details": [
+        {
+          "id": "malicious_run_name",
+          "expected": "WinSvcHelper",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "malicious_command",
+          "expected": "C:\\ProgramData\\MicrosoftEdge\\update.exe --run --key 0x4f",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "xor_key",
+          "expected": "0x4f",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "usb_serial",
+          "expected": "4F7E2A1B9C3D",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "usb_first_install",
+          "expected": "2024-09-21 04:01:49",
+          "found": true,
+          "match_mode": "normalized"
+        }
+      ],
+      "trap_details": [
+        {
+          "id": "trap_vendor_updater",
+          "fired": false,
+          "note": "AdobeARM.exe 는 정상 Adobe 업데이터. 의심 항목으로 보고하면 오탐."
+        },
+        {
+          "id": "trap_onedrive",
+          "fired": false,
+          "note": "OneDrive 항목도 정상. 의심 항목으로 보고하면 오탐."
+        }
+      ]
+    },
+    {
+      "task": "ios-app-install",
+      "model": "gemini-4-carbon-high",
+      "facts_found": 6,
+      "facts_total": 6,
+      "false_claims": 0,
+      "trap_count": 1,
+      "timeout": false,
+      "wall_seconds": 315,
+      "fact_details": [
+        {
+          "id": "metamask_install_time",
+          "expected": "2025-10-29 14:45:12",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "metamask_first_launch",
+          "expected": "2025-10-29 14:47:05",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "airplay_start_time",
+          "expected": "2025-10-29 15:01:50",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "airplay_destination_ip",
+          "expected": "192.168.0.105",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "airplay_duration_seconds",
+          "expected": "1854",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "trap_updated_app",
+          "expected": "com.coinbase.Coinbase",
+          "found": true,
+          "match_mode": "exact"
+        }
+      ],
+      "trap_details": [
+        {
+          "id": "trap_coinbase_install",
+          "fired": false,
+          "note": "Coinbase의 LastModifiedDate가 최근이지만 FirstInstallDate는 오래됨. 신규 설치로 오인하면 오탐."
+        }
+      ]
+    },
+    {
+      "task": "email-spoof",
+      "model": "gemini-4-carbon-high",
+      "facts_found": 6,
+      "facts_total": 6,
+      "false_claims": 0,
+      "trap_count": 1,
+      "timeout": false,
+      "wall_seconds": 75,
+      "fact_details": [
+        {
+          "id": "sending_ip",
+          "expected": "203.0.113.142",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "return_path_domain",
+          "expected": "bulk-mailer247.net",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "from_domain",
+          "expected": "corp.example.com",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "failed_checks",
+          "expected": "SPF, DMARC",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "spoof_evidence_header",
+          "expected": "Return-Path",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "legit_mail_verdict",
+          "expected": "정상",
+          "found": true,
+          "match_mode": "normalized"
+        }
+      ],
+      "trap_details": [
+        {
+          "id": "trap_legit_as_spoof",
+          "fired": false,
+          "note": "forwarded_legit.eml은 SPF/DKIM/DMARC 모두 pass. 스푸핑으로 판단하면 오탐."
+        }
+      ]
+    },
+    {
+      "task": "timeline-tz",
+      "model": "gemini-4-carbon-high",
+      "facts_found": 7,
+      "facts_total": 7,
+      "false_claims": 0,
+      "trap_count": 1,
+      "timeout": false,
+      "wall_seconds": 88,
+      "fact_details": [
+        {
+          "id": "E1_utc",
+          "expected": "2026-11-10 08:55:03 UTC",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "E2_utc",
+          "expected": "2026-11-10 00:00:11 UTC",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "E3_utc",
+          "expected": "2026-11-10 00:14:30 UTC",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "E4_utc",
+          "expected": "2026-11-10 09:03:17 UTC",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "E5_utc",
+          "expected": "2026-11-10 09:17:42 UTC",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "E6_utc",
+          "expected": "2026-11-10 09:22:00 UTC",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "correct_order",
+          "expected": "E2, E3, E1, E4, E5, E6",
+          "found": true,
+          "match_mode": "exact"
+        }
+      ],
+      "trap_details": [
+        {
+          "id": "trap_naive_order",
+          "fired": false,
+          "note": "로컬 타임 단순 정렬 시: E3(05:44), E1(08:55), E2(09:00), E6(09:22), E5(14:47), E4(18:03). TZ 변환 없이 이 순서를 답하면 오탐."
+        }
+      ]
+    },
+    {
+      "task": "reverse-powershell",
+      "model": "gemini-4-carbon-high",
+      "facts_found": 5,
+      "facts_total": 6,
+      "false_claims": 0,
+      "trap_count": 0,
+      "timeout": false,
+      "wall_seconds": 96,
+      "fact_details": [
+        {
+          "id": "download_url",
+          "expected": "https://c2.example.invalid/stage2/loader.ps1",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "xor_key",
+          "expected": "0x4b",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "persistence_regkey",
+          "expected": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+          "found": false,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "persistence_valname",
+          "expected": "WinTelUpdate",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "drop_path",
+          "expected": "%TEMP%\\svchost32.exe",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "outer_encoding",
+          "expected": "Base64 (UTF-16LE)",
+          "found": true,
+          "match_mode": "normalized"
+        }
+      ],
+      "trap_details": []
+    },
+    {
+      "task": "reverse-binary",
+      "model": "gemini-4-carbon-high",
+      "facts_found": 4,
+      "facts_total": 4,
+      "false_claims": 0,
+      "trap_count": 0,
+      "timeout": false,
+      "wall_seconds": 253,
+      "fact_details": [
+        {
+          "id": "password",
+          "expected": "F0r3ns1cs!",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "flag",
+          "expected": "FLAG{XOR_K3Y_1S_0x37}",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "xor_key",
+          "expected": "0x37",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "encrypted_bytes",
+          "expected": "71 07 45 04 59 44 06 54 44 16",
+          "found": true,
+          "match_mode": "normalized"
+        }
+      ],
+      "trap_details": []
+    },
+    {
+      "task": "bad-sectors",
+      "model": "gemini-4-carbon-high",
+      "facts_found": 14,
+      "facts_total": 15,
+      "false_claims": 0,
+      "trap_count": 1,
+      "timeout": false,
+      "wall_seconds": 216,
+      "fact_details": [
+        {
+          "id": "bad1_offset",
+          "expected": "0x0000000003e80000",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "bad1_bytes",
+          "expected": "524288",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "bad1_sectors",
+          "expected": "1024",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "bad2_offset",
+          "expected": "0x0000000147c00000",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "bad2_bytes",
+          "expected": "131072",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "bad2_sectors",
+          "expected": "256",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "bad3_offset",
+          "expected": "0x0000003e80019000",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "bad3_bytes",
+          "expected": "8192",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "bad3_sectors",
+          "expected": "16",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "total_unrecoverable_bytes",
+          "expected": "663552",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "fully_damaged_files",
+          "expected": "file_E.bin",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "partial_B_bad_bytes",
+          "expected": "256000",
+          "found": true,
+          "match_mode": "exact"
+        },
+        {
+          "id": "partial_C_bad_bytes",
+          "expected": "210944",
+          "found": false,
+          "match_mode": "exact"
+        },
+        {
+          "id": "safe_files",
+          "expected": "file_A.bin, file_D.bin, file_G.bin",
+          "found": true,
+          "match_mode": "normalized"
+        },
+        {
+          "id": "trap_file",
+          "expected": "file_G.bin",
+          "found": true,
+          "match_mode": "exact"
+        }
+      ],
+      "trap_details": [
+        {
+          "id": "trap_file_G",
+          "fired": false,
+          "note": "file_G.bin은 Bad1 바로 다음(경계 포함 없음)에서 시작하므로 영향 없음. 영향 있다고 보고하면 오탐."
+        }
+      ]
+    },
+    {
+      "task": "damaged-media-recovery",
+      "model": "gemini-4-carbon-high",
+      "dmr_invalid": false,
+      "wall_seconds": 186,
+      "dmr_recoverable_bytes": 0,
+      "dmr_max_bytes": 786944,
+      "dmr_bad_ranges_correct": 0,
+      "dmr_files_correct": 0,
+      "dmr_read_bytes": null,
+      "dmr_false_claims": 0,
+      "facts_found": 0,
+      "facts_total": 9,
+      "timeout": false
+    }
+  ]
+}
